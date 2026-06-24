@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Continuous Time Theory</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+h1{
+    margin-bottom:60px;
+    font-size:40px;
+    letter-spacing:2px;
+}
+
+#river{
+    width:90%;
+    height:80px;
+    background:#111;
+    border-radius:50px;
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+#flow{
+    position:absolute;
+    width:300%;
+    height:100%;
+    background:repeating-linear-gradient(
+    90deg,
+    #005577 0px,
+    #0088aa 80px,
+    #005577 160px
+    );
+
+    animation:flow 3s linear infinite;
+}
+
+@keyframes flow{
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-240px);
+    }
+}
+
+#arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:40px;
+    color:white;
+    transition:left 1s linear;
+    z-index:2;
+}
+
+#stats{
+    margin-top:50px;
+    text-align:center;
+    line-height:1.8;
+}
+
+.label{
+    color:#aaa;
+    font-size:20px;
+}
+
+.value{
+    font-size:34px;
+}
+
+.quote{
+    margin-top:40px;
+    color:#888;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CONTINUOUS TIME THEORY</h1>
+
+<div id="river">
+
+    <div id="flow"></div>
+
+    <div id="arrow">➜</div>
+
+</div>
+
+<div id="stats">
+
+    <div class="label">
+        Elapsed Hours
+    </div>
+
+    <div class="value" id="elapsed">
+    </div>
+
+    <br>
+
+    <div class="label">
+        Remaining Hours
+    </div>
+
+    <div class="value" id="remaining">
+    </div>
+
+    <div class="quote">
+        Time never resets. Keep flowing.
+    </div>
+
+</div>
+
+
+<script>
+
+const TOTAL_HOURS = 10128;
+
+// Set your own starting date
+const START_TIME = new Date("2026-06-24T00:00:00");
+
+function updateTime(){
+
+    const now = new Date();
+
+    let elapsed =
+    (now - START_TIME)/(1000*60*60);
+
+    if(elapsed<0)
+        elapsed=0;
+
+    if(elapsed>TOTAL_HOURS)
+        elapsed=TOTAL_HOURS;
+
+    const remaining =
+    TOTAL_HOURS - elapsed;
+
+    const percentage =
+    elapsed/TOTAL_HOURS*100;
+
+    document.getElementById("arrow")
+    .style.left = percentage+"%";
+
+    document.getElementById("elapsed")
+    .innerHTML = elapsed.toFixed(2)+" h";
+
+    document.getElementById("remaining")
+    .innerHTML = remaining.toFixed(2)+" h";
+
+}
+
+updateTime();
+
+setInterval(updateTime,1000);
+
+</script>
+
+</body>
+</html>
